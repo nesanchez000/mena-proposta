@@ -611,6 +611,29 @@ body.esqmode .bookstage .codebox:not(:empty){background:rgba(255,255,255,.85);bo
 [data-view]{display:none}[data-view].on{display:block}
 @media(max-width:800px){.hero{grid-template-columns:1fr}nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.tel{display:none}footer .wrap{grid-template-columns:1fr}}
 @media(max-width:600px){.acts li{grid-template-columns:1fr;gap:6px}.flores{grid-template-columns:1fr}.velform{grid-template-columns:1fr}.page{padding:30px 22px 24px 32px}}
+
+.tel{display:inline-flex;align-items:center;gap:8px}
+.menub{display:none}
+@media(min-width:901px){.top .in{flex-wrap:nowrap}.tel svg{display:none}.top nav{flex-wrap:nowrap}}
+@media(min-width:901px) and (max-width:1120px){.top nav a{padding:10px 8px;font-size:14px}.logo small{display:none}.top .in{gap:10px}}
+@media(max-width:900px){
+  .wrap{padding-left:22px!important;padding-right:22px!important}
+  .top .in{padding:10px 18px;gap:10px;flex-wrap:wrap}
+  .logo{margin-right:auto}
+  .logo small{display:none}
+  .top nav,.top .langs{display:none}
+  .tel{display:inline-flex!important;padding:10px 12px;font-size:15px}
+  .menub{display:grid;place-content:center;gap:5px;width:46px;height:46px;border:1px solid rgba(206,182,122,.5)!important;border-radius:10px;background:transparent!important;padding:0!important;cursor:pointer}
+  .menub span{display:block;width:20px;height:2px;background:#e8e6df;border-radius:2px;transition:transform .2s,opacity .2s}
+  .top.open .menub span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.open .menub span:nth-child(2){opacity:0}
+  .top.open .menub span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .top.open nav{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;order:5;gap:0;margin:6px 0 0;overflow:visible}
+  .top.open nav a{min-height:50px;font-size:18px;padding:12px 4px;border-radius:0;border-top:1px solid rgba(206,182,122,.22)}
+  .top.open .langs{display:flex;order:6;margin:6px 0 10px}
+  .top.open .langs button{min-width:64px;min-height:42px}
+}
+@media(max-width:360px){.tel{font-size:0;gap:0;padding:12px}.tel svg{width:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -620,7 +643,8 @@ body.esqmode .bookstage .codebox:not(:empty){background:rgba(255,255,255,.85);bo
   <a class="logo" href="#inici"><img src="https://tanatorismena.com/wp-content/uploads/2024/01/Mena_h-claim-daurat-02.png" alt="Mena · Serveis funeraris" onerror="this.remove()"><span class="lt">Mena<small>Serveis funeraris · Us ho fem fàcil</small></span></a>
   <nav id="nav"><a href="#inici">Inici</a><a href="#esqueles">Esqueles</a><a href="#seus">Seus</a><a href="#historia">Història</a><a href="#serveis">Serveis</a><a href="#condol">Condol</a><a href="#contacte">Contacte</a></nav>
   <div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="ca" aria-pressed="true">CAT</button><button type="button" data-lang="es" aria-pressed="false">ESP</button><button type="button" data-lang="en" aria-pressed="false">ENG</button></div>
-  <a class="tel" href="tel:600515225">600 515 225</a>
+  <a class="tel" href="tel:600515225"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>600 515 225</a>
+  <button type="button" class="menub" id="menuB" aria-expanded="false" aria-controls="nav" aria-label="Menú"><span></span><span></span><span></span></button>
 </div></header>
 
 
@@ -1316,6 +1340,8 @@ const applyTPL=t=>{if(t.f)for(const k in FF){if(t.f[k]!=null)$(FF[k]).value=t.f[
 const rAdm=()=>{$('admLogin').hidden=admOK;$('admPanel').hidden=!admOK;if(!admOK)return;setTimeout(()=>{if(E.length&&(!sendE||!E.includes(sendE)))openSend(E[0],true);else if(sendE)openSend(sendE,true)});
  $('admList').innerHTML=E.map(e=>`<div class="admit"><div class="admid">${portrait(e,44)}<div><b>${esc(e.n)}</b><span>${esc(e.p)} · ${esc(e.y)}</span><span class="url">${BASE}${esc(e.id)}</span></div></div><div class="btns" style="margin:0"><a class="b" href="#${e.id}">Veure</a><button type="button" data-qr="${e.id}">QR</button><button type="button" class="gold" data-pdf="${e.id}">Record PDF família</button><button type="button" class="pri" data-send="${e.id}">Enviar a la família</button><button type="button" data-del="${e.id}">Eliminar</button></div></div>`).join('')||'<p class="legal">Encara no hi ha cap esquela.</p>'};
 $('nP').innerHTML=SD.map(s=>`<option>${esc(s[1])}</option>`).join('');
+$('menuB').addEventListener('click',()=>{const t=document.querySelector('.top');const o=t.classList.toggle('open');$('menuB').setAttribute('aria-expanded',String(o))});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.top').classList.remove('open');$('menuB').setAttribute('aria-expanded','false')}));
 $('pwEye').addEventListener('click',()=>{const i=$('admPw'),on=i.type==='password';i.type=on?'text':'password';$('pwEye').setAttribute('aria-pressed',String(on));$('pwEye').setAttribute('aria-label',on?'Amagar la contrasenya':'Mostrar la contrasenya');i.focus()});
 $('admForm').addEventListener('submit',e=>{e.preventDefault();if($('admPw').value==='mena2027'){admOK=true;try{localStorage.setItem('mena-adm','1')}catch(_){}$('admPw').value='';$('admErr').textContent='';if(!$('actsIn').children.length){actRow('Vetlla','','16:00',0);actRow('Funeral','','11:00',1)}rAdm()}else $('admErr').textContent='Contrasenya incorrecta.'});
 $('admSend').addEventListener('click',()=>{if(E.length)openSend(E[0])});
