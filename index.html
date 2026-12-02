@@ -634,6 +634,30 @@ body.esqmode .bookstage .codebox:not(:empty){background:rgba(255,255,255,.85);bo
   .top.open .langs button{min-width:64px;min-height:42px}
 }
 @media(max-width:360px){.tel{font-size:0;gap:0;padding:12px}.tel svg{width:20px;height:20px}}
+
+@media(max-width:700px){
+  .hshade{background:linear-gradient(0deg,rgba(0,40,62,.95) 0%,rgba(0,40,62,.82) 55%,rgba(0,40,62,.62) 100%)!important}
+  .herofull .orn,.herofull .lead,.herofull h1,.herofull p{text-shadow:0 1px 10px rgba(0,20,32,.7)}
+  .mans:after{background:linear-gradient(0deg,rgba(0,40,62,.95) 15%,rgba(0,40,62,.7) 60%,rgba(0,40,62,.45))!important}
+  .mtxt{text-shadow:0 1px 10px rgba(0,20,32,.6)}
+  .slugrow{flex-direction:column;align-items:stretch}
+  .slugrow span{padding:8px 12px 0;font-size:13px;white-space:normal;word-break:break-all}
+  .slugrow input{padding-left:12px!important}
+  .phbtn{position:relative;flex-wrap:wrap}
+  .phbtn input[type=file]{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}
+  .phbtn:after{content:"Triar foto";display:inline-block;margin-top:4px;padding:8px 14px;border:1px solid #cfd8dc;border-radius:10px;background:#fff;font-weight:600;font-size:14px}
+  .admit .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .admit .btns>*{width:100%;justify-content:center;text-align:center;margin:0}
+  .admhead{flex-wrap:wrap;gap:10px}
+  .admhead .btns{display:grid!important;grid-template-columns:1fr;width:100%;gap:8px}
+  .actrow{grid-template-columns:1fr 1fr 46px!important;padding-bottom:12px;margin-bottom:12px!important;border-bottom:1px dashed #d9d3c3}
+  .actrow .aT{grid-column:1/3}.actrow .aX{grid-column:3;grid-row:1;width:46px!important}
+  .actrow .aD{grid-column:1/3}.actrow .aH{grid-column:1/3}
+  .actrow .aL,.actrow .aC{grid-column:1/-1}
+}
+html,body{overflow-x:hidden}
+
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
